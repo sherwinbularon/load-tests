@@ -1,0 +1,82 @@
+NOTE : delete "--headless" if you want UI/browser.
+================================================
+  LOCUST.IO — LOAD TEST PROFILE COMMANDS
+  Replace the URL with your actual Vercel URL
+================================================
+
+
+── RAMP UP ─────────────────────────────────────
+Climbs gradually to 500 users, holds, ramps down
+
+MAX_USERS=500 LOAD_PROFILE=ramp_up python3 -m locust -f locustfile.py \
+  --host=https://novamart-load-test.vercel.app \
+  --headless --run-time 3m --html report_rampup.html
+
+
+── SPIKE ────────────────────────────────────────
+Instantly jumps to 1000 users, holds, then drops
+
+MAX_USERS=1000 LOAD_PROFILE=spike python3 -m locust -f locustfile.py \
+  --host=https://novamart-load-test.vercel.app \
+  --headless --run-time 3m --html report_spike.html
+
+
+── STRESS ───────────────────────────────────────
+Staircase: 0 → 1k → 3k → 5k → 10k → back down
+
+LOAD_PROFILE=stress python3 -m locust -f locustfile.py \
+  --host=https://novamart-load-test.vercel.app \
+  --headless --html report_stress.html
+
+
+
+── SOAK ─────────────────────────────────────────
+Steady 300 users held for 1 hour (memory leak test)
+
+MAX_USERS=300 LOAD_PROFILE=soak python3 -m locust -f locustfile.py \
+  --host=https://novamart-load-test.vercel.app \
+  --headless --html report_soak.html
+
+
+── CUSTOM ───────────────────────────────────────
+Uses CUSTOM_STAGES list defined in locustfile.py
+
+LOAD_PROFILE=custom python3 -m locust -f locustfile.py \
+  --host=https://novamart-load-test.vercel.app \
+  --headless --run-time 6m --html report_custom.html
+
+
+================================================
+  OPEN REPORTS AFTER TEST FINISHES
+================================================
+
+open report_rampup.html
+open report_spike.html
+open report_stress.html
+open report_soak.html
+open report_custom.html
+
+
+================================================
+  UI MODE (browser dashboard at localhost:8089)
+================================================
+
+python3 -m locust -f locustfile.py \
+  --host=https://novamart-load-test.vercel.app
+
+
+================================================
+  NOTES
+================================================
+
+- All commands must be run from your project folder
+  cd ~/personal
+
+- Replace the URL with your real Vercel production URL
+
+- Each profile saves its own HTML report so you
+  can compare results side by side
+
+- Pass/Fail target: all response times under 5000ms
+  and 0% failures
+================================================

@@ -1,0 +1,7 @@
+locust>=2.24.0
+
+python3 -m locust -f locustfile.py \
+  --host=https://novamart-load-test-jzsap969i-sherwinbularons-projects.vercel.app \
+  --users 100 --spawn-rate 10 \
+  --run-time 2m --headless \
+  --html report.html
